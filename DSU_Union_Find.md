@@ -32,6 +32,15 @@ private:
         if (rank[i] == rank[j])
             rank[i]++;
     }
+
+    void init(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
 ```
 
 ## Complexity Analysis
