@@ -3,11 +3,24 @@
 ## C++ Implementation
 
 ```cpp
-private:
-    vector<int> parent;
-    vector<int> rank;
+#include <vector>
+#include <utility>
 
+class DSU {
 private:
+    std::vector<int> parent;
+    std::vector<int> rank;
+
+public:
+    DSU(int n) {
+        parent.resize(n);
+        rank.resize(n, 0);
+
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+
     // Find with Path Compression
     int find(int i) {
         if (i == parent[i])
@@ -25,7 +38,7 @@ private:
             return;
 
         if (rank[i] < rank[j])
-            swap(i, j);
+            std::swap(i, j);
 
         parent[j] = i;
 
@@ -33,22 +46,37 @@ private:
             rank[i]++;
     }
 
-    void init(int n) {
-        parent.resize(n);
-        rank.resize(n, 0);
-
-        for (int i = 0; i < n; i++) {
-            parent[i] = i;
-        }
+    // Check if two nodes belong to the same set
+    bool connected(int i, int j) {
+        return find(i) == find(j);
     }
+};
 ```
+
+## Usage
+
+```cpp
+DSU dsu(5);
+
+dsu.Union(0, 1);
+dsu.Union(1, 2);
+
+dsu.connected(0, 2); // true
+dsu.connected(0, 3); // false
+
+dsu.find(2);        // 0
+```
+
+The class uses 0-based indexing. For a DSU of size `n`, valid node indices are `0` through `n - 1`.
 
 ## Complexity Analysis
 
-| Operation | Time Complexity (Amortized) |
-|-----------|-----------------------------|
-| Find      | O(α(n))                     |
-| Union     | O(α(n))                     |
+| Operation | Time Complexity |
+|-----------|-----------------|
+| Initialization | O(n) |
+| Find | O(α(n)) amortized |
+| Union | O(α(n)) amortized |
+| Connected | O(α(n)) amortized |
 
 **Space Complexity:** O(n)
 
